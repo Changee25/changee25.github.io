@@ -1,0 +1,1174 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar-favicon.png">
+  <link rel="icon" href="/img/avatar-favicon.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="AMOUR">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="严肃实践">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux基础">
+<meta property="og:url" content="https://changee25.github.io/2026/12/01/Linux/">
+<meta property="og:site_name" content="AMOUR">
+<meta property="og:description" content="严肃实践">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://changee25.github.io/img/cover-linux.jpg">
+<meta property="article:published_time" content="2026-12-01T01:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-02T13:28:29.736Z">
+<meta property="article:author" content="AMOUR">
+<meta property="article:tag" content="基础">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://changee25.github.io/img/cover-linux.jpg">
+  
+  
+  
+  <title>Linux基础 - AMOUR</title>
+
+  <link  rel="stylesheet" href="/vendor/lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="/vendor/lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="/vendor/lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="/vendor/lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="/vendor/at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="/vendor/at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"changee25.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":80,"cursorChar":"_","loop":false,"scope":["home"]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h2,h3,h4","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>AMOUR</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-articles"></i>
+                <span>文章</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>友链</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-articles"></i>
+                  <span>文章</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/links/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-link-fill"></i>
+                  <span>友链</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/banner-post.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">Linux基础</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-01 09:00" pubdate>
+          2026-12-01 09:00
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          <!-- compatible with older versions-->
+          4.5k 字
+        
+      </span>
+    
+
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Linux基础</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="学习参考"><a href="#学习参考" class="headerlink" title="学习参考"></a>学习参考</h2><p><a target="_blank" rel="noopener" href="https://blog.csdn.net/m0_46374969/article/details/117291842?sharetype=blog&shareId=117291842&sharerefer=APP&sharesource=vivi_ask&sharefrom=link">Linux知识点总结（思维导图，建议收藏）_linux知识点思维导图-CSDN博客</a></p>
+<p>打开自己的Linux可以看到： </p>
+<figure class="highlight gherkin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs gherkin">lenovo@DESKTOP-2T4R0TD:~$<br>   |<span class="hljs-string">         </span>|<span class="hljs-string">        &#123; &#125; </span><br> 用户名    计算机名    当前工作目录，比如/etc<br></code></pre></td></tr></table></figure>
+
+<h2 id="重要概念"><a href="#重要概念" class="headerlink" title="重要概念"></a>重要概念</h2><p>root账号：对应Windows系统的管理账号</p>
+<p>“&#x2F;“根目录：对应Windows系统的“我的电脑”</p>
+<h2 id="使用终端"><a href="#使用终端" class="headerlink" title="使用终端"></a>使用终端</h2><p>命令提示符：<code>$</code>普通用户<code>#</code>管理员(root用户)</p>
+<p>命令和路径的补全：<code>Tab</code></p>
+<p><strong>Linux 里遇到不会用的命令，怎么查它的帮助</strong>——<code>man</code>、<code>help</code>、<code>info</code>。</p>
+<ol>
+<li><code>man</code> —— 最常用，查手册页</li>
+</ol>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">man</span> <span class="hljs-built_in">ls</span>          <span class="hljs-comment"># 看 ls 的完整手册</span><br><span class="hljs-built_in">man</span> xxx         <span class="hljs-comment"># 看任意命令 xxx</span><br></code></pre></td></tr></table></figure>
+
+<p>打开后是个分页阅读器，操作：</p>
+<table>
+<thead>
+<tr>
+<th>按键</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>空格</code> &#x2F; <code>b</code></td>
+<td>往下 &#x2F; 往上翻页</td>
+</tr>
+<tr>
+<td><code>/关键词</code> 回车</td>
+<td>搜索，<code>n</code> 下一个，<code>N</code> 上一个</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>退出</td>
+</tr>
+<tr>
+<td><code>h</code></td>
+<td>看 man 自己的帮助</td>
+</tr>
+</tbody></table>
+<p><code>man xxx</code> 就是「manual（手册）xxx」的意思。</p>
+<p><strong><code>man 1 man</code> 里的 <code>1</code> 是什么？</strong></p>
+<p>man 手册按内容分成 9 个<strong>章节</strong>，数字就是章节号：</p>
+<table>
+<thead>
+<tr>
+<th>章节</th>
+<th>内容</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>用户命令</td>
+<td><code>man 1 ls</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>系统调用</td>
+<td><code>man 2 fork</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>库函数</td>
+<td><code>man 3 printf</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>配置文件格式</strong></td>
+<td><code>man 5 passwd</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>系统管理命令</td>
+<td><code>man 8 mount</code></td>
+</tr>
+</tbody></table>
+<p>所以：</p>
+<ul>
+<li><code>man man</code> &#x2F; <code>man 1 man</code> → 查「man 这个命令」怎么用（在第 1 章）</li>
+<li><code>man 5 passwd</code> → 查 <code>/etc/passwd</code> <strong>文件格式</strong>的说明（和 <code>man passwd</code> 查到的不是一回事）</li>
+</ul>
+<p>一句话：<strong>数字 &#x3D; 去第几章找</strong>，省略时默认第 1 章。</p>
+<ol start="2">
+<li><code>help</code> 和 <code>--help</code> —— 快查</li>
+</ol>
+<p>这两种是「速查」，输出比 man 短，一眼看完。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">help</span> <span class="hljs-built_in">cd</span>         <span class="hljs-comment"># bash 内部命令用 help</span><br><span class="hljs-built_in">cd</span> --<span class="hljs-built_in">help</span>       <span class="hljs-comment"># 外部命令常用 --help</span><br><span class="hljs-built_in">ls</span> --<span class="hljs-built_in">help</span><br></code></pre></td></tr></table></figure>
+
+<p><strong>关键区别在于命令是「内置」还是「外部」的：</strong></p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>是什么</th>
+<th>例子</th>
+<th>用哪种方式查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>内置命令</strong>（builtin）</td>
+<td>shell 自己实现的，没有独立文件</td>
+<td><code>cd</code>、<code>echo</code>、<code>pwd</code>、<code>export</code>、<code>alias</code>、<code>history</code>、<code>type</code>、<code>source</code></td>
+<td><code>help cd</code></td>
+</tr>
+<tr>
+<td><strong>外部命令</strong></td>
+<td>磁盘上的可执行文件，如 <code>/usr/bin/ls</code></td>
+<td><code>ls</code>、<code>cp</code>、<code>grep</code>、<code>find</code>、<code>head</code></td>
+<td><code>ls --help</code> 或 <code>man ls</code></td>
+</tr>
+</tbody></table>
+<p>怎么判断一个命令是哪种？用<code>type</code>查看</p>
+<figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs vim"><span class="hljs-built_in">type</span> <span class="hljs-keyword">cd</span><br># <span class="hljs-keyword">cd</span> <span class="hljs-keyword">is</span> <span class="hljs-keyword">a</span> <span class="hljs-keyword">shell</span> builtin          ← 内置，用 <span class="hljs-keyword">help</span> <span class="hljs-keyword">cd</span><br><br><span class="hljs-built_in">type</span> <span class="hljs-keyword">ls</span><br># <span class="hljs-keyword">ls</span> <span class="hljs-keyword">is</span> aliased <span class="hljs-keyword">to</span> `<span class="hljs-keyword">ls</span> --color=auto<span class="hljs-string">&#x27;   或 /usr/bin/ls   ← 外部</span><br></code></pre></td></tr></table></figure>
+
+<ol start="3">
+<li><code>info</code> —— 比 man 更详细</li>
+</ol>
+<figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs routeros"><span class="hljs-built_in">info</span> ls<br></code></pre></td></tr></table></figure>
+
+<p>GNU 官方的文档系统，内容比 man 更全、有目录和超链接，操作类似 <code>info</code> 自己的按键（<code>n</code> 下一个节点、<code>u</code> 上一层、<code>q</code> 退出）。日常用得不多，<strong>man 查不到或太简略时再试 info</strong>。</p>
+<h2 id="命令结构"><a href="#命令结构" class="headerlink" title="命令结构"></a>命令结构</h2><p>命令名称(大小写敏感) 命令参数</p>
+<h3 id="命令参数语法"><a href="#命令参数语法" class="headerlink" title="命令参数语法"></a>命令参数语法</h3><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>作用</th>
+<th>语法结构</th>
+<th>🌰</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不带值的短参数</td>
+<td>一般作为开关使用</td>
+<td>-[参数名]</td>
+<td>-a,-h,-l</td>
+</tr>
+<tr>
+<td>带值的短参数</td>
+<td>用来传递具体的参数值</td>
+<td>-[参数名] [参数值]</td>
+<td>-n 10</td>
+</tr>
+<tr>
+<td>不带值的长参数</td>
+<td>一般作为开关使用</td>
+<td>–[参数名]</td>
+<td>–all</td>
+</tr>
+<tr>
+<td>带值的长参数</td>
+<td>用来传递具体的参数值</td>
+<td>–[参数名]&#x3D;[参数值]</td>
+<td>–size&#x3D;10MB</td>
+</tr>
+<tr>
+<td>位置参数</td>
+<td>用于传递具体的操作对象</td>
+<td>[操作对象]</td>
+<td>sample.txt</td>
+</tr>
+</tbody></table>
+<h2 id="文件与目录管理（一）"><a href="#文件与目录管理（一）" class="headerlink" title="文件与目录管理（一）"></a>文件与目录管理（一）</h2><h3 id="文件与目录查看命令"><a href="#文件与目录查看命令" class="headerlink" title="文件与目录查看命令"></a>文件与目录查看命令</h3><h4 id="查看目录内容"><a href="#查看目录内容" class="headerlink" title="查看目录内容"></a>查看目录内容</h4><p><code>ls</code></p>
+<p>如果只想看前五个，可以</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">ls</span> | <span class="hljs-built_in">head</span> -n 5<br></code></pre></td></tr></table></figure>
+
+<p><img src="/img/posts/2026-12-1-Linux/img-01.png" srcset="/img/loading.gif" lazyload alt="image-20261201130813825"></p>
+<p><code>-l</code>显示文件的详细信息，<img src="/img/posts/2026-12-1-Linux/img-02.png" srcset="/img/loading.gif" lazyload alt="image-20261201130424597"></p>
+<p><code>-a</code>显示隐藏文件</p>
+<p><code>-f</code>不排序（按目录里的原始顺序输出）、同时显示隐藏文件</p>
+<p><code>-t</code>按时间排序</p>
+<p><code>-r</code>逆序显示</p>
+<h4 id="查看文件内容"><a href="#查看文件内容" class="headerlink" title="查看文件内容"></a>查看文件内容</h4><p>额这个后面也会再提一次</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cat</span> note.txt          <span class="hljs-comment"># 全部显示</span><br>less note.txt         <span class="hljs-comment"># 分页看，q 退出</span><br><span class="hljs-built_in">head</span> -n 5 note.txt    <span class="hljs-comment"># 前 5 行</span><br><span class="hljs-built_in">wc</span> -l note.txt        <span class="hljs-comment"># 有几行</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="路径操作"><a href="#路径操作" class="headerlink" title="路径操作"></a>路径操作</h3><p>cd  进入指定路径</p>
+<p>pwd 显示当前路径</p>
+<h3 id="路径区分"><a href="#路径区分" class="headerlink" title="路径区分"></a>路径区分</h3><blockquote>
+<p><strong>看开头第一个字符：是 <code>/</code> 就是绝对路径，不是就是相对路径。</strong></p>
+</blockquote>
+<p>几个特殊符号（补充）：</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>绝对还是相对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/</code></td>
+<td>根目录</td>
+<td>绝对</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>家目录，<code>/home/lenovo</code></td>
+<td>展开后是绝对</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>当前目录</td>
+<td>相对</td>
+</tr>
+<tr>
+<td><code>..</code></td>
+<td>上一级目录</td>
+<td>相对</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>上一次所在的目录（只给 <code>cd</code> 用）</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h4 id="绝对路径："><a href="#绝对路径：" class="headerlink" title="绝对路径："></a><strong>绝对路径：</strong></h4><p><strong>（在哪都能用）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> /                          <span class="hljs-comment"># 现在在根目录</span><br><span class="hljs-built_in">ls</span> /home/lenovo/Chen/note.txt <span class="hljs-comment"># ✅ 找到了</span><br><br><span class="hljs-built_in">cd</span> /tmp                       <span class="hljs-comment"># 换到 /tmp</span><br><span class="hljs-built_in">ls</span> /home/lenovo/Chen/note.txt <span class="hljs-comment"># ✅ 还是它</span><br><br><span class="hljs-built_in">cd</span> /home/lenovo/Chen          <span class="hljs-comment"># 换到文件所在目录</span><br><span class="hljs-built_in">ls</span> /home/lenovo/Chen/note.txt <span class="hljs-comment"># ✅ 还是它</span><br></code></pre></td></tr></table></figure>
+
+<h4 id="相对路径："><a href="#相对路径：" class="headerlink" title="相对路径："></a><strong>相对路径：</strong></h4><p><strong>（换个地方就失效）</strong></p>
+<figure class="highlight stata"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs stata"><span class="hljs-keyword">cd</span> /home/lenovo/Chen<br><span class="hljs-keyword">ls</span> <span class="hljs-keyword">note</span>.txt                   # ✅ 因为 <span class="hljs-keyword">note</span>.txt 就在当前目录<br><br><span class="hljs-keyword">cd</span> /tmp<br><span class="hljs-keyword">ls</span> <span class="hljs-keyword">note</span>.txt                   # ❌ <span class="hljs-keyword">ls</span>: cannot access &#x27;<span class="hljs-keyword">note</span>.txt&#x27;: <span class="hljs-keyword">No</span> such <span class="hljs-keyword">file</span><br></code></pre></td></tr></table></figure>
+
+<p>演示：</p>
+<p><img src="/img/posts/2026-12-1-Linux/img-03.png" srcset="/img/loading.gif" lazyload alt="image-20261201142822897"></p>
+<p>同样是 <code>note.txt</code>，在 <code>/tmp</code> 下就找不到 —— 因为相对路径是<strong>从当前位置算起</strong>的。</p>
+<p>打个比方</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>好比</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>绝对路径</td>
+<td>完整邮寄地址：<code>XX省XX市XX区XX路8号</code></td>
+<td>谁寄、从哪寄都能送到</td>
+</tr>
+<tr>
+<td>相对路径</td>
+<td>「往前走两个路口右转」</td>
+<td>只有站在指定位置才有效</td>
+</tr>
+</tbody></table>
+<h3 id="建立与删除目录"><a href="#建立与删除目录" class="headerlink" title="建立与删除目录"></a>建立与删除目录</h3><h4 id="mkdir："><a href="#mkdir：" class="headerlink" title="mkdir："></a><code>mkdir</code>：</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">pwd</span>                 <span class="hljs-comment"># 确认：/home/lenovo/Chen</span><br><span class="hljs-built_in">mkdir</span> Love          <span class="hljs-comment"># 在 Chen 里新建 Love 目录</span><br><span class="hljs-built_in">ls</span>                  <span class="hljs-comment"># 能看到 sub</span><br></code></pre></td></tr></table></figure>
+
+<p>实际创建出来的是：</p>
+<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs awk"><span class="hljs-regexp">/home/</span>lenovo<span class="hljs-regexp">/Chen/</span>Love<br></code></pre></td></tr></table></figure>
+
+<h4 id="rmdir："><a href="#rmdir：" class="headerlink" title="rmdir："></a><code>rmdir</code>：</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">rmdir</span>               <span class="hljs-comment"># 只能删空目录，里面有文件会报错</span><br><span class="hljs-built_in">rm</span> -r               <span class="hljs-comment"># 递归删除，目录里有东西也能删（危险）</span><br><span class="hljs-built_in">rm</span> -rf              <span class="hljs-comment"># 强制递归删除，不再一个个问</span><br></code></pre></td></tr></table></figure>
+
+<p>演示：</p>
+<p><img src="/img/posts/2026-12-1-Linux/img-04.png" srcset="/img/loading.gif" lazyload alt="image-20261201144655880"></p>
+<h3 id="通配符"><a href="#通配符" class="headerlink" title="通配符"></a>通配符</h3><p>假设当前目录这些文件：</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs stylus"><span class="hljs-selector-tag">a</span><span class="hljs-selector-class">.txt</span>  <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.txt</span>  c<span class="hljs-selector-class">.log</span>  data1<span class="hljs-selector-class">.dat</span>  data2<span class="hljs-selector-class">.dat</span>  report<span class="hljs-selector-class">.pdf</span>  .hidden<br></code></pre></td></tr></table></figure>
+
+<p><code>*</code> —— 匹配任意多个字符（包括 0 个）</p>
+<figure class="highlight jboss-cli"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs jboss-cli"><span class="hljs-keyword">ls</span> *<span class="hljs-string">.txt</span>          <span class="hljs-comment"># a.txt  b.txt</span><br><span class="hljs-keyword">ls</span> data*          <span class="hljs-comment"># data1.dat  data2.dat</span><br><span class="hljs-keyword">ls</span> *              <span class="hljs-comment"># 除了 .hidden 以外所有</span><br></code></pre></td></tr></table></figure>
+
+<p><code>?</code> —— 匹配<strong>恰好一个</strong>字符</p>
+<figure class="highlight jboss-cli"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs jboss-cli"><span class="hljs-keyword">ls</span> ?<span class="hljs-string">.txt</span>          <span class="hljs-comment"># a.txt  b.txt     （? 指一个字符）</span><br><span class="hljs-keyword">ls</span> data?<span class="hljs-string">.dat</span>      <span class="hljs-comment"># data1.dat  data2.dat</span><br><span class="hljs-keyword">ls</span> ??             <span class="hljs-comment"># 所有名字正好 2 个字符的</span><br></code></pre></td></tr></table></figure>
+
+<p><code>[xyz]</code> —— 匹配方括号里<strong>任意一个</strong>字符</p>
+<figure class="highlight jboss-cli"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs jboss-cli"><span class="hljs-keyword">ls</span> [ab]<span class="hljs-string">.txt</span>       <span class="hljs-comment"># a.txt  b.txt</span><br><span class="hljs-keyword">ls</span> [abc]<span class="hljs-string">.log</span>      <span class="hljs-comment"># c.log</span><br></code></pre></td></tr></table></figure>
+
+<p><code>[a-z]</code> —— 匹配一个<strong>范围</strong></p>
+<figure class="highlight jboss-cli"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs jboss-cli"><span class="hljs-keyword">ls</span> [a-c]<span class="hljs-string">.txt</span>      <span class="hljs-comment"># a.txt  b.txt  c.txt</span><br><span class="hljs-keyword">ls</span> data[0-9]<span class="hljs-string">.dat</span>  <span class="hljs-comment"># data1.dat ~ data9.dat</span><br><span class="hljs-keyword">ls</span> [A-Z]*         <span class="hljs-comment"># 所有大写字母开头的</span><br></code></pre></td></tr></table></figure>
+
+<p><code>[!xyz]</code> 或 <code>[^xyz]</code> —— <strong>排除</strong>这些字符</p>
+<figure class="highlight jboss-cli"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs jboss-cli"><span class="hljs-keyword">ls</span> [!a]*<span class="hljs-string">.txt</span>      <span class="hljs-comment"># 不以 a 开头的 txt</span><br><span class="hljs-keyword">ls</span> [^0-9]*        <span class="hljs-comment"># 不以数字开头的</span><br></code></pre></td></tr></table></figure>
+
+<p><code>!</code> 和 <code>^</code> 效果相同，<code>!</code> 更常见。</p>
+<p>敲 <code>ls *.txt</code>，bash 在调用 <code>ls</code> <strong>之前</strong>就把 <code>*.txt</code> 替换成了实际文件名：</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs stylus">你敲:  ls *<span class="hljs-selector-class">.txt</span><br>bash:  ls <span class="hljs-selector-tag">a</span><span class="hljs-selector-class">.txt</span> <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.txt</span><br>     ↑ 展开发生在这一步<br></code></pre></td></tr></table></figure>
+
+<p>所以我们可知：</p>
+<ol>
+<li><code>*</code> 不匹配隐藏文件</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">ls</span> *           <span class="hljs-comment"># 不含 .hidden，因为 bash 的规则是 * 不匹配开头的点</span><br><span class="hljs-built_in">ls</span> .*          <span class="hljs-comment"># 专门看隐藏文件</span><br><span class="hljs-built_in">ls</span> -a          <span class="hljs-comment"># 用 ls 自己的选项看全部</span><br></code></pre></td></tr></table></figure>
+
+<ol start="2">
+<li>加引号会<strong>阻止</strong>展开</li>
+</ol>
+<figure class="highlight jboss-cli"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs jboss-cli"><span class="hljs-keyword">echo</span> *<span class="hljs-string">.txt</span>        <span class="hljs-comment"># a.txt b.txt      ← 展开了</span><br><span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;*.txt&quot;</span>      <span class="hljs-comment"># *.txt            ← 原样输出，没展开</span><br><span class="hljs-keyword">echo</span> &#x27;*<span class="hljs-string">.txt</span>&#x27;      <span class="hljs-comment"># *.txt            ← 同上</span><br></code></pre></td></tr></table></figure>
+
+<p><strong>这条在 <code>find</code> 里非常重要</strong>：</p>
+<figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs routeros"><span class="hljs-built_in">find</span> . -name <span class="hljs-string">&quot;*.txt&quot;</span>     # ✅ 引号让 shell 不展开，交给 <span class="hljs-built_in">find</span> 自己匹配<br><span class="hljs-built_in">find</span> . -name *.txt       # ⚠️ <br></code></pre></td></tr></table></figure>
+
+<p>如果当前目录有 <code>a.txt</code>、<code>b.txt</code>：</p>
+<figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs nginx"><span class="hljs-attribute">find</span> . -name <span class="hljs-regexp">*.txt</span><br></code></pre></td></tr></table></figure>
+
+<p>bash 在执行前先把 <code>*.txt</code> 展开，实际运行的命令变成：</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs stylus">find . -name <span class="hljs-selector-tag">a</span><span class="hljs-selector-class">.txt</span> <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.txt</span><br>        └──┬──┘ └──┬──┘<br>        匹配条件   多出来的路径！<br></code></pre></td></tr></table></figure>
+
+<p>这就变成了：</p>
+<ul>
+<li><code>-name a.txt</code> → <code>find</code> 只找<strong>名字等于 a.txt</strong> 的文件</li>
+<li><code>b.txt</code> → 被当成<strong>搜索的起始路径</strong>（和 <code>.</code> 并列）</li>
+</ul>
+<p>结果：</p>
+<p>本来想找所有 <code>.txt</code>，现在<strong>只能找到名为 <code>a.txt</code> 的</strong>。如果 <code>b.txt</code> 不存在，还会报错：</p>
+<figure class="highlight gams"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs gams">find: <span class="hljs-string">&#x27;b.txt&#x27;</span>: <span class="hljs-keyword">No</span> such <span class="hljs-keyword">file</span> <span class="hljs-keyword">or</span> directory<br></code></pre></td></tr></table></figure>
+
+<h3 id="cp-基本用法"><a href="#cp-基本用法" class="headerlink" title="cp 基本用法"></a><code>cp</code> 基本用法</h3><p>cp  源文件  目标</p>
+<figure class="highlight avrasm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs avrasm"><span class="hljs-keyword">cp</span> note.txt note.bak        <span class="hljs-meta"># 复制一份，改名 note.bak</span><br><span class="hljs-keyword">cp</span> note.txt <span class="hljs-keyword">sub</span>/            <span class="hljs-meta"># 复制到 sub 目录里（保持原名）</span><br><span class="hljs-keyword">cp</span> note.txt <span class="hljs-keyword">sub</span>/newname.txt <span class="hljs-meta"># 复制到 sub 里并改名</span><br></code></pre></td></tr></table></figure>
+
+<h4 id="1-r（或-R）"><a href="#1-r（或-R）" class="headerlink" title="1.-r（或 -R）"></a>1.<code>-r</code>（或 <code>-R</code>）</h4><p>—— 复制目录</p>
+<p><strong>复制目录必须加</strong>，否则报错：</p>
+<figure class="highlight avrasm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs avrasm"><span class="hljs-keyword">cp</span> <span class="hljs-keyword">sub</span> sub2<br><span class="hljs-meta"># cp: omitting directory &#x27;sub&#x27;          ← 直接拒绝</span><br><br><span class="hljs-keyword">cp</span> -r <span class="hljs-keyword">sub</span> sub2                          <span class="hljs-meta"># ✅ 递归复制整个目录</span><br></code></pre></td></tr></table></figure>
+
+<p><code>-r</code> 就是 recursive（递归）：目录里的子目录、文件全部一层层复制过去。<code>-r</code> 和 <code>-R</code> 完全等价。</p>
+<p><img src="/img/posts/2026-12-1-Linux/img-05.png" srcset="/img/loading.gif" lazyload alt="image-20261201153609406"></p>
+<h4 id="2-p"><a href="#2-p" class="headerlink" title="2.-p"></a>2.<code>-p</code></h4><p>—— 保留属性</p>
+<p>默认情况下 <code>cp</code> 会把文件的<strong>所有者、权限、时间</strong>变成「新文件」的样子（时间变成现在）。</p>
+<p><code>-p</code> 让这些保持原样：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">ls</span> -l note.txt<br><span class="hljs-comment"># -rw-r--r-- 1 lenovo lenovo 6 Dec  1 09:10 note.txt</span><br><span class="hljs-comment">#              └──┬─┘ └──┬─┘         └────┬────┘</span><br><span class="hljs-comment">#               属主    属组            修改时间</span><br></code></pre></td></tr></table></figure>
+
+<p><img src="/img/posts/2026-12-1-Linux/img-06.png" srcset="/img/loading.gif" lazyload alt="image-20261201160642439"></p>
+<h4 id="3-a"><a href="#3-a" class="headerlink" title="3.-a"></a>3.<code>-a</code></h4><p> —— 归档模式，保留「尽可能多」</p>
+<p><code>-a</code>（archive）是 <code>-dR --preserve=all</code> 的简写，等于：</p>
+<ul>
+<li><p>递归复制目录</p>
+</li>
+<li><p>保留权限、属主、时间</p>
+</li>
+<li><p><strong>保留软链接本身</strong>（不跟随、不复制成实体文件）</p>
+</li>
+<li><p>保留扩展属性、SELinux 上下文等</p>
+<p><strong><code>-a</code> &#x3D; <code>-r</code> + 全属性保留</strong>，做备份、迁移时首选。</p>
+</li>
+</ul>
+<p><code>-p</code> 和 <code>-a</code> 的区别</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>-p</code></th>
+<th><code>-a</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>复制目录</td>
+<td>❌ 不能，要配 <code>-r</code></td>
+<td>✅ 自带</td>
+</tr>
+<tr>
+<td>权限&#x2F;时间</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>软链接</td>
+<td>默认跟随（复制成实体文件）</td>
+<td>✅ 保留链接本身</td>
+</tr>
+<tr>
+<td>扩展属性</td>
+<td>部分</td>
+<td>✅ 全部</td>
+</tr>
+<tr>
+<td>典型用途</td>
+<td>保留权限地复制单个文件</td>
+<td>整目录备份、磁盘迁移</td>
+</tr>
+</tbody></table>
+<p>常用组合</p>
+<figure class="highlight avrasm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs avrasm"><span class="hljs-keyword">cp</span> -r <span class="hljs-keyword">sub</span> sub2              <span class="hljs-meta"># 复制目录</span><br><span class="hljs-keyword">cp</span> -a <span class="hljs-keyword">sub</span> sub2              <span class="hljs-meta"># 复制目录并原样保留属性（推荐备份用）</span><br><span class="hljs-keyword">cp</span> -i note.txt <span class="hljs-keyword">sub</span>/         <span class="hljs-meta"># 覆盖前询问（interactive）</span><br><span class="hljs-keyword">cp</span> -v *.txt <span class="hljs-keyword">sub</span>/            <span class="hljs-meta"># 显示复制了哪些（verbose）</span><br><span class="hljs-keyword">cp</span> -u *.txt <span class="hljs-keyword">sub</span>/            <span class="hljs-meta"># 只复制比目标新的（update）</span><br><span class="hljs-keyword">cp</span> -av ~/Chen ~/backup/     <span class="hljs-meta"># 备份常用：归档 + 看过程</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="创建与删除文件"><a href="#创建与删除文件" class="headerlink" title="创建与删除文件"></a>创建与删除文件</h3><h4 id="创建"><a href="#创建" class="headerlink" title="创建"></a>创建</h4><p><code>touch</code></p>
+<p><img src="/img/posts/2026-12-1-Linux/img-07.png" srcset="/img/loading.gif" lazyload alt="image-20261201164205111"></p>
+<p>用<code>touch</code>创建好文件之后，用<code>echo</code>写入内容，用<code>cat</code>查看</p>
+<p>值得注意的是，<code>&gt;</code>会 <strong>覆盖</strong>原来的内容  <code>&gt;&gt;</code><strong>追加</strong></p>
+<p><code>touch</code> + 编辑器（适合多行）</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">touch</span> note.txt<br>nano note.txt        <span class="hljs-comment"># 直接打字；Ctrl+O 保存 → 回车 → Ctrl+X 退出       </span><br></code></pre></td></tr></table></figure>
+
+<h4 id="删除"><a href="#删除" class="headerlink" title="删除"></a>删除</h4><p>1.<code>rm</code>——删除</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">rm</span> file.txt              <span class="hljs-comment"># 删文件</span><br><span class="hljs-built_in">rm</span> a.txt b.txt           <span class="hljs-comment"># 删多个</span><br><span class="hljs-built_in">rm</span> <span class="hljs-built_in">dir</span>/                  <span class="hljs-comment"># ❌ 报错：是个目录</span><br></code></pre></td></tr></table></figure>
+
+<p><code>-r</code> 递归删除</p>
+<p>删<strong>目录</strong>必须加，它会把目录和里面的所有内容一层层删掉：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">rm</span> -r Love               <span class="hljs-comment"># 删目录 Love 及其中所有内容</span><br><span class="hljs-built_in">rm</span> -r dir1 dir2          <span class="hljs-comment"># 删多个目录</span><br></code></pre></td></tr></table></figure>
+
+<p><code>-f</code> 强制，不提示</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">rm</span> <span class="hljs-operator">-f</span> file.txt          <span class="hljs-comment"># 文件不存在也不报错，也不问</span><br></code></pre></td></tr></table></figure>
+
+<p>2.<code>mv</code>——移动&#x2F;重命名</p>
+<table>
+<thead>
+<tr>
+<th>目标状态</th>
+<th>mv 的行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>不存在</strong></td>
+<td>把源<strong>改名</strong>成目标名</td>
+</tr>
+<tr>
+<td><strong>已存在且是目录</strong></td>
+<td>把源<strong>移动进</strong>这个目录</td>
+</tr>
+<tr>
+<td>已存在且是文件</td>
+<td><strong>覆盖</strong>它（默认不提示）</td>
+</tr>
+</tbody></table>
+<p>就写到这吧，吃饭最重要》</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" class="category-chain-item">学习笔记</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%9F%BA%E7%A1%80/" class="print-no-link">#基础</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Linux基础</div>
+      <div>https://changee25.github.io/2026/12/01/Linux/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>AMOUR</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月1日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/02/phprce/" title="烂尾工程">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">烂尾工程</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/11/21/php-unserialize/" title="第五次例会：PHP 反序列化">
+                        <span class="hidden-mobile">第五次例会：PHP 反序列化</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#comments', function() {
+      var light = 'github-light';
+      var dark = 'github-dark';
+      var schema = document.documentElement.getAttribute('data-user-color-scheme');
+      if (schema === 'dark') {
+        schema = dark;
+      } else {
+        schema = light;
+      }
+      window.UtterancesThemeLight = light;
+      window.UtterancesThemeDark = dark;
+      var s = document.createElement('script');
+      s.setAttribute('src', 'https://utteranc.es/client.js');
+      s.setAttribute('repo', 'Changee25/changee25.github.io');
+      s.setAttribute('issue-term', 'pathname');
+      
+      s.setAttribute('theme', schema);
+      s.setAttribute('crossorigin', 'anonymous');
+      document.getElementById('comments').appendChild(s);
+    })
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <span>© 2026 AMOUR</span> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="/vendor/lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="/vendor/lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="/vendor/lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="/vendor/lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('/vendor/lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=/vendor/lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/vendor/lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('/vendor/lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
